@@ -319,49 +319,177 @@
 				}
 			}
 
-			// Hardcoded list of all HTML files, including test files
+			// Fallback list of all program pages (used if the GitHub API is unreachable)
 			const allHtmlFiles = [
-				'./index.html',
-				'./world-landmarks-gallery/index.html',
-				'./test4.html',
-				'./test3.html',
-				'./test2.html',
-				'./test.html',
-				'./project-hub.html',
+				'./Educational_Platform_v1/assessment_engine.html',
+				'./Educational_Platform_v1/dashboard.html',
+				'./Educational_Platform_v1/index_edu.html',
+				'./Educational_Platform_v1/lesson_engine.html',
+				'./Educational_Platform_v1/simulation_lab.html',
 				'./Emergent _ Fullstack App.html',
-				'./carEmergent _ Fullstack App.html',
-				'./omni_science_v2.html',
-				'./scientist_app.html',
-				'./image-reconstruction-task/index.html',
-				'./Quantum_Learning_Lab/deep_learning_lesson.html',
 				'./Quantum_Education_Suite/quantum_lesson_pro.html',
-				'./resn-immersive-revolution/index.html',
-				'./omni-science/index.html',
-				'./Educational_Platform_V1/assessment_engine.html',
-				'./Educational_Platform_V1/dashboard.html',
-				'./Educational_Platform_V1/index_edu.html',
-				'./Educational_Platform_V1/lesson_egine.html',
-				'./Educational_Platform_V1/simulation_lab.html',
+				'./Quantum_Learning_Lab/deep_learning_lesson.html',
+				'./aero-rank-system/index.html',
+				'./ai-lab/dev.html',
+				'./ai-lab/edge-dom-2.html',
+				'./ai-lab/edge-dom-3.html',
+				'./ai-lab/edge-dom-4.html',
+				'./ai-lab/edge-dom-custom-2.html',
+				'./ai-lab/edge-dom-custom.html',
+				'./ai-lab/edge-dom.html',
+				'./ai-lab/index.html',
+				'./apex-hypercar-showcase/index.html',
+				'./arctis-signal/index.html',
+				'./bible/index.html',
 				'./bio-nexus/index.html',
+				'./car-engine-lab/index.html',
+				'./car/index.html',
+				'./car2Emergent _ Fullstack App.html',
+				'./carEmergent _ Fullstack App.html',
+				'./cinematic-portfolio/dev.html',
+				'./cinematic-portfolio/index.html',
+				'./code-workspace/index.html',
+				'./electric-circuit-lab/dev.html',
+				'./electric-circuit-lab/index.html',
+				'./entity-diagnostic-system/index.html',
+				'./freeform-backup/index.html',
+				'./freeform/canvas.html',
+				'./freeform/index.html',
+				'./freeform/live.html',
+				'./games/100days/dev.html',
+				'./games/100days/index.html',
+				'./games/boardgame/dev.html',
+				'./games/boardgame/index.html',
+				'./games/flight-simulator/dev.html',
+				'./games/flight-simulator/index.html',
+				'./games/galaxy-simulator/dev.html',
+				'./games/galaxy-simulator/index.html',
+				'./games/index.html',
+				'./games/lantern-oath/dev.html',
+				'./games/lantern-oath/index.html',
+				'./games/midnight-pawn/index.html',
+				'./games/midnight-pawn/stitch_mythic_relic_broker/appraisal_desk/code.html',
+				'./games/midnight-pawn/stitch_mythic_relic_broker/appraisal_desk_vintage/code.html',
+				'./games/midnight-pawn/stitch_mythic_relic_broker/market_square/code.html',
+				'./games/midnight-pawn/stitch_mythic_relic_broker/market_square_vintage/code.html',
+				'./games/midnight-pawn/stitch_mythic_relic_broker/the_backroom/code.html',
+				'./games/midnight-pawn/stitch_mythic_relic_broker/the_backroom_vintage/code.html',
+				'./games/midnight-pawn/stitch_mythic_relic_broker/the_shop_floor/code.html',
+				'./games/midnight-pawn/stitch_mythic_relic_broker/the_shop_floor_vintage/code.html',
+				'./games/null-point/index.html',
+				'./games/puzzle/dev.html',
+				'./games/puzzle/index.html',
+				'./games/puzzle/stitch_puzzle_game_web_ui/gameplay_cyber_mode/code.html',
+				'./games/puzzle/stitch_puzzle_game_web_ui/landing_page_cyber_mode/code.html',
+				'./games/puzzle/stitch_puzzle_game_web_ui/level_picker_cyber_mode/code.html',
+				'./games/puzzle/stitch_puzzle_game_web_ui/results_cyber_mode/code.html',
+				'./games/reelspull/index.html',
+				'./games/rpg-overworld-snapshot/dev.html',
+				'./games/rpg-overworld-snapshot/index.html',
+				'./games/rpg-overworld/dev.html',
+				'./games/rpg-overworld/index.html',
+				'./games/rpg/dev.html',
+				'./games/rpg/index.html',
+				'./games/sitebound-rpg/index.html',
+				'./games/soccer-idle/index.html',
+				'./games/sorting-algorithm-visualizer/index.html',
+				'./games/stitch_soccer_clicker_tycoon/global_leaderboard/code.html',
+				'./games/stitch_soccer_clicker_tycoon/player_profile/code.html',
+				'./games/stitch_soccer_clicker_tycoon/the_pitch_soccer_clicker/code.html',
+				'./games/stitch_soccer_clicker_tycoon/upgrade_shop/code.html',
+				'./games/stock-trading-sim/dev.html',
+				'./games/stock-trading-sim/index.html',
+				'./gemini-ai-chat/index.html',
+				'./global-intelligence-dashboard/index.html',
+				'./global-intelligence-rpg/index.html',
+				'./global-route-intelligence-map/index.html',
+				'./hand-draw-studio/index.html',
+				'./handtracking/index.html',
+				'./house-builder/index.html',
+				'./igloo-3d-advanced/igloo_3d_shareable.html',
+				'./igloo-clone/index.html',
+				'./igloo-home/index.html',
+				'./igloo-infinite-windows/igloo-immersive-pro/igloo-seamless-pro/igloo-final-clean/index.html',
+				'./igloo-infinite-windows/igloo-immersive-pro/igloo-seamless-pro/index.html',
+				'./igloo-infinite-windows/igloo-immersive-pro/index.html',
+				'./igloo-infinite-windows/index.html',
+				'./image-reconstruction-task/index.html',
+				'./index.html',
+				'./launch-omni-science.html',
+				'./loop-daw/index.html',
+				'./loreline/dev.html',
+				'./loreline/index.html',
+				'./luxury-house-scroll-journey/dev.html',
+				'./luxury-house-scroll-journey/index.html',
+				'./market-intel-ai/index.html',
 				'./mc-vault/index.html',
+				'./mc-vault/public/index.html',
+				'./new-project/index.html',
+				'./noema-vault/index.html',
+				'./object-scanner/index.html',
+				'./omni-science/index.html',
+				'./particle-shape-system/dev.html',
+				'./particle-shape-system/index.html',
+				'./physics-engine-playground/physics-engine-playground.html',
+				'./portal.html',
+				'./privacy-face-recognition/dev.html',
+				'./privacy-face-recognition/index.html',
+				'./project-hub.html',
+				'./resn-immersive-revolution/index.html',
+				'./scientist_app.html',
+				'./space-explorer/index.html',
 				'./story/index.html',
+				'./terrain-generator/index.html',
+				'./test.html',
+				'./test2.html',
+				'./test3.html',
+				'./test4.html',
+				'./test5.html',
+				'./test6.html',
+				'./tnhx/index.html',
+				'./tnhx/test.html',
+				'./translator/index.html',
+				'./uiuxpro/index.html',
+				'./visual-search-lens/index.html',
+				'./wheel-of-fortune/index.html',
+				'./world-landmarks-gallery/index.html',
+				'https://github.com/never-wet/quartz',
+				'https://github.com/never-wet/AIagentOrchestrator',
+				'https://github.com/never-wet/store'
 			].sort();
 
-			// Fetch list of HTML files from GitHub repo tree (public) with timeouts and fallbacks
+			// Other never-wet repos (programs that live outside this site repo)
+			const externalRepos = [
+				'https://github.com/never-wet/quartz',
+				'https://github.com/never-wet/AIagentOrchestrator',
+				'https://github.com/never-wet/store',
+			];
+
+			function isProgramPage(p) {
+				const parts = p.split('/');
+				const skipTop = ['threejs', 'assets', 'css', 'lib', 'shared', 'components', 'img', 'temp', 'claude', 'svg'];
+				if (skipTop.includes(parts[0])) return false;
+				if (parts.some(x => ['node_modules', '_next', 'out', 'dist', 'build', '404', '_not-found'].includes(x))) return false;
+				if (['404.html', 'saved_resource.html'].includes(parts[parts.length - 1])) return false;
+				if (p.includes('_files')) return false;
+				return p.toLowerCase().endsWith('.html');
+			}
+
+			// Fetch the full list of program pages from the GitHub repo tree so new
+			// projects show up automatically; fall back to the list above offline.
 			async function fetchRepoHtmlList() {
 				try {
-					// Directly return the hardcoded list for this request
-					console.log('Using hardcoded HTML file list.');
-					return allHtmlFiles;
+					const r = await safeFetch('https://api.github.com/repos/never-wet/never-wet.github.io/git/trees/main?recursive=1', {}, 6000);
+					if (!r.ok) throw new Error('GitHub API ' + r.status);
+					const data = await r.json();
+					const pages = data.tree
+						.filter(x => x.type === 'blob' && isProgramPage(x.path))
+						.map(x => './' + x.path);
+					if (pages.length === 0) throw new Error('empty tree');
+					return [...pages, ...externalRepos].sort();
 				} catch (err) {
-					console.warn('GitHub API failed, falling back to small local list', err);
-					// Fallback: attempt to fetch local index JSON
-					try {
-						const r = await safeFetch('/html-index.json', {}, 2000);
-						if (r && r.ok) { const list = await r.json(); return list.filter(p => p.endsWith('.html')); }
-					} catch (e) { }
-					// Minimal fallback: root index.html only
-					return ['./index.html'];
+					console.warn('GitHub API failed, using fallback list', err);
+					return allHtmlFiles;
 				}
 			}
 			// progressive loader while fetching assets (non-blocking with enforced timeout)
