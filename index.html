@@ -453,17 +453,9 @@
 				'./visual-search-lens/index.html',
 				'./wheel-of-fortune/index.html',
 				'./world-landmarks-gallery/index.html',
-				'https://github.com/never-wet/quartz',
-				'https://github.com/never-wet/AIagentOrchestrator',
-				'https://github.com/never-wet/store'
 			].sort();
 
 			// Other never-wet repos (programs that live outside this site repo)
-			const externalRepos = [
-				'https://github.com/never-wet/quartz',
-				'https://github.com/never-wet/AIagentOrchestrator',
-				'https://github.com/never-wet/store',
-			];
 
 			function isProgramPage(p) {
 				const parts = p.split('/');
@@ -486,7 +478,7 @@
 						.filter(x => x.type === 'blob' && isProgramPage(x.path))
 						.map(x => './' + x.path);
 					if (pages.length === 0) throw new Error('empty tree');
-					return [...pages, ...externalRepos].sort();
+					return pages.sort();
 				} catch (err) {
 					console.warn('GitHub API failed, using fallback list', err);
 					return allHtmlFiles;
